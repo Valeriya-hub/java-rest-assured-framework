@@ -1,9 +1,34 @@
 "Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
-"passed","Sat Dec 05 10:12:36 UTC 2026","Sat Dec 05 10:12:37 UTC 2026","336","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithEmptyValue","Creating a user with an empty field value is rejected","Request: POST /Account/v1/User with an empty string as userName and/or password.
+"skipped","Sun Dec 06 09:52:25 UTC 2026","Sun Dec 06 09:52:25 UTC 2026","305","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithMissingField","Login without a required field is rejected with a validation error (KNOWN ISSUE)","Request: POST /Account/v1/Login with userName and/or password absent from the JSON body.
+Verification (desired behaviour): the input is handled gracefully (no server error,
+no internal details in the body) and rejected with the validation error.
+
+Known issue: the application crashes with HTTP 500 and returns a stack trace
+(README, Findings #5). Until it is fixed the test is reported as skipped;
+when the behaviour is fixed, the test fails to remind that the marker must be removed.
+"
+"passed","Sun Dec 06 09:53:07 UTC 2026","Sun Dec 06 09:53:13 UTC 2026","5629","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookAlreadyInCollection","Adding a book that is already in the collection is rejected","Precondition: a user is created via API and the book is already added to the collection.
+Request: POST /BookStore/v1/Books with the same ISBN again.
+Verification: the request is rejected with status 400 and the
+'ISBN already present in the User's Collection!' error (code 1210).
+"
+"passed","Sun Dec 06 09:53:07 UTC 2026","Sun Dec 06 09:53:07 UTC 2026","282","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithMissingField","Creating a user without a required field is rejected","Request: POST /Account/v1/User with userName and/or password absent from the JSON body.
 Verification: the request is rejected with status 400 and the
 'UserName and Password required' error.
 "
-"skipped","Sat Dec 05 10:12:16 UTC 2026","Sat Dec 05 10:12:20 UTC 2026","3809","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookWithoutIsbn","Deleting a book without the isbn field is rejected with a validation error (KNOWN ISSUE)","Precondition: a user is created via API, has a token and a book in the collection.
+"passed","Sun Dec 06 09:53:06 UTC 2026","Sun Dec 06 09:53:06 UTC 2026","301","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithEmptyValue","Creating a user with an empty field value is rejected","Request: POST /Account/v1/User with an empty string as userName and/or password.
+Verification: the request is rejected with status 400 and the
+'UserName and Password required' error.
+"
+"skipped","Sun Dec 06 09:52:18 UTC 2026","Sun Dec 06 09:52:18 UTC 2026","473","Book Store Automation Suite","API Tests","tests.api.GetBookApiTest","tests.api.GetBookApiTest","getBookWithoutIsbnParameter","Getting a book without the ISBN parameter is rejected with a validation error (KNOWN ISSUE)","Request: GET /BookStore/v1/Book without the ISBN query parameter.
+Verification (desired behaviour): the input is handled gracefully (no server error,
+no internal details in the body) and rejected with the 'ISBN not available' error.
+
+Known issue: the application crashes with HTTP 500 and returns a stack trace
+(README, Findings #7). Until it is fixed the test is reported as skipped;
+when the behaviour is fixed, the test fails to remind that the marker must be removed.
+"
+"skipped","Sun Dec 06 09:52:47 UTC 2026","Sun Dec 06 09:52:49 UTC 2026","2637","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookWithoutIsbn","Deleting a book without the isbn field is rejected with a validation error (KNOWN ISSUE)","Precondition: a user is created via API, has a token and a book in the collection.
 Request: DELETE /BookStore/v1/Book with the userId and without the 'isbn' field in the body.
 Verification (desired behaviour): the input is handled gracefully (no server error,
 no internal details in the body) and rejected with the same error as an empty ISBN:
@@ -13,21 +38,35 @@ Known issue: the application crashes with HTTP 500 and returns an HTML page with
 (README, Findings #11). Until it is fixed the test is reported as skipped;
 when the behaviour is fixed, the test fails to remind that the marker must be removed.
 "
-"passed","Sat Dec 05 10:11:58 UTC 2026","Sat Dec 05 10:12:05 UTC 2026","7364","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookFromAnotherUserCollection","A user cannot delete a book from the collection of another user","Precondition: user A is created via API and has a book in the collection;
-user B is a separate user with their own valid token.
-Request: DELETE /BookStore/v1/Book with the token of user B, the userId of user A
-and the ISBN of the book of user A.
-Verification: the request is rejected with status 401 and the 'User not authorized!' error (code 1200);
-the book is still in the collection of user A (nothing was deleted).
+"passed","Sun Dec 06 09:53:05 UTC 2026","Sun Dec 06 09:53:06 UTC 2026","315","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithEmptyValue","Creating a user with an empty field value is rejected","Request: POST /Account/v1/User with an empty string as userName and/or password.
+Verification: the request is rejected with status 400 and the
+'UserName and Password required' error.
 "
-"passed","Sat Dec 05 10:12:46 UTC 2026","Sat Dec 05 10:13:01 UTC 2026","14864","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookToAnotherUserCollection","A user cannot add a book to the collection of another user","Precondition: user A is created via API and has an empty collection;
+"passed","Sun Dec 06 09:52:42 UTC 2026","Sun Dec 06 09:52:47 UTC 2026","5902","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookNotInCollection","Deleting a book that is not in the collection is rejected","Precondition: a user is created via API and has one book in the collection.
+Request: DELETE /BookStore/v1/Book with an ISBN that is not in the collection:
+a catalog book the user does not own, a non-existent 13-digit ISBN and an empty ISBN value.
+Verification: the request is rejected with status 400 and the
+'ISBN supplied is not available in User's Collection!' error (code 1206);
+the user's collection is unchanged.
+"
+"passed","Sun Dec 06 09:51:20 UTC 2026","Sun Dec 06 09:51:33 UTC 2026","13287","Book Store Automation Suite","E2E Tests","tests.e2e.DeleteBookFromCollectionTest","tests.e2e.DeleteBookFromCollectionTest","deleteBookFromCollection","Authorized user deletes a book from collection","Precondition: user is created via API, token is generated, 1 book is added to collection.
+UI: profile is opened via cookie injection, book is deleted via Trash icon
+with confirmation in modal window.
+Expected: book disappears from table on UI, and books array in GET /User becomes empty.
+"
+"passed","Sun Dec 06 09:53:09 UTC 2026","Sun Dec 06 09:53:17 UTC 2026","7450","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookToAnotherUserCollection","A user cannot add a book to the collection of another user","Precondition: user A is created via API and has an empty collection;
 user B is a separate user with their own valid token.
 Request: POST /BookStore/v1/Books with the token of user B, the userId of user A
 and the ISBN of a reference book.
 Verification: the request is rejected with status 401 and the 'User not authorized!' error (code 1200);
 the collection of user A is still empty (nothing was added).
 "
-"skipped","Sat Dec 05 10:11:52 UTC 2026","Sat Dec 05 10:11:52 UTC 2026","358","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithMissingField","Login without a required field is rejected with a validation error (KNOWN ISSUE)","Request: POST /Account/v1/Login with userName and/or password absent from the JSON body.
+"passed","Sun Dec 06 09:52:01 UTC 2026","Sun Dec 06 09:52:04 UTC 2026","3177","Book Store Automation Suite","UI Tests","tests.ui.BookDetailsTest","tests.ui.BookDetailsTest","shouldVerifyBooksDetails","Verify book details page content and URL","Preconditions: User is not logged in; the Book Store page is open.
+UI: Click on the book in the table.
+Verification: The page for that specific book opens (check URL); the title, author, publisher,
+a non-empty description, and ISBN are displayed.
+"
+"skipped","Sun Dec 06 09:52:25 UTC 2026","Sun Dec 06 09:52:25 UTC 2026","308","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithMissingField","Login without a required field is rejected with a validation error (KNOWN ISSUE)","Request: POST /Account/v1/Login with userName and/or password absent from the JSON body.
 Verification (desired behaviour): the input is handled gracefully (no server error,
 no internal details in the body) and rejected with the validation error.
 
@@ -35,51 +74,7 @@ Known issue: the application crashes with HTTP 500 and returns a stack trace
 (README, Findings #5). Until it is fixed the test is reported as skipped;
 when the behaviour is fixed, the test fails to remind that the marker must be removed.
 "
-"passed","Sat Dec 05 10:10:45 UTC 2026","Sat Dec 05 10:10:55 UTC 2026","10446","Book Store Automation Suite","E2E Tests","tests.e2e.AddBookToCollectionTest","tests.e2e.AddBookToCollectionTest","userAddBookToCollection","User adds a book to collection","Precondition: user is created via API, auth cookies are injected into browser.
-UI: Profile is opened -> navigate to Book Store -> select book ->
-click 'Add To Collection' and close alert.
-Verification: via API (GET /Account/v1/User) verify that the ISBN of the added book
-appeared in the user's collection.
-"
-"passed","Sat Dec 05 10:12:15 UTC 2026","Sat Dec 05 10:12:20 UTC 2026","5120","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookNotInCollection","Deleting a book that is not in the collection is rejected","Precondition: a user is created via API and has one book in the collection.
-Request: DELETE /BookStore/v1/Book with an ISBN that is not in the collection:
-a catalog book the user does not own, a non-existent 13-digit ISBN and an empty ISBN value.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in User's Collection!' error (code 1206);
-the user's collection is unchanged.
-"
-"passed","Sat Dec 05 10:11:38 UTC 2026","Sat Dec 05 10:11:41 UTC 2026","3074","Book Store Automation Suite","UI Tests","tests.ui.BookSearchTest","tests.ui.BookSearchTest","searchBookByPartialText","Search by part of the title","The user is not logged in; the Book Store page is open.
-UI: Part of the title is entered into the search field.
-Verification: The result is not empty; every displayed book contains the entered text.
-"
-"passed","Sat Dec 05 10:12:37 UTC 2026","Sat Dec 05 10:12:37 UTC 2026","344","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithEmptyValue","Creating a user with an empty field value is rejected","Request: POST /Account/v1/User with an empty string as userName and/or password.
-Verification: the request is rejected with status 400 and the
-'UserName and Password required' error.
-"
-"passed","Sat Dec 05 10:11:03 UTC 2026","Sat Dec 05 10:11:10 UTC 2026","7349","Book Store Automation Suite","E2E Tests","tests.e2e.AuthorizationTest","tests.e2e.AuthorizationTest","authorizedUserSeesUsernameAndProfileIcon","Authorized user sees their name and profile icon","Precondition: a new test user is created via API, user is authorized
-(session is established). UI: Book Store page is opened.
-Verification: Login button is not visible on the page, user name on the page
-matches the one used for login.
-"
-"passed","Sat Dec 05 10:11:35 UTC 2026","Sat Dec 05 10:11:38 UTC 2026","3107","Book Store Automation Suite","UI Tests","tests.ui.BookSearchTest","tests.ui.BookSearchTest","searchBookByFullTitle","Search for a book by its full title","Preconditions: The user is not logged in, and the Book Store page is open.
-UI: The full book title is entered into the search field.
-Verification: Only this book remains in the table; no other books are displayed.
-"
-"passed","Sat Dec 05 10:12:24 UTC 2026","Sat Dec 05 10:12:28 UTC 2026","3982","Book Store Automation Suite","API Tests","tests.api.GetUserApiTest","tests.api.GetUserApiTest","getNewUserInformationHasEmptyBooksCollection","Get information of a new user: the books collection is empty","Precondition: a user is created via API, no books are added.
-Request: GET /Account/v1/User/{userId} with the user's token.
-Verification: status 200; the body contains the username of the user
-and an empty books collection.
-"
-"passed","Sat Dec 05 10:12:38 UTC 2026","Sat Dec 05 10:12:38 UTC 2026","354","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithMissingField","Creating a user without a required field is rejected","Request: POST /Account/v1/User with userName and/or password absent from the JSON body.
-Verification: the request is rejected with status 400 and the
-'UserName and Password required' error.
-"
-"passed","Sat Dec 05 10:11:11 UTC 2026","Sat Dec 05 10:11:16 UTC 2026","5038","Book Store Automation Suite","E2E Tests","tests.e2e.AuthorizationTest","tests.e2e.AuthorizationTest","userCannotLoginWithEmptyPassword","User cannot login with empty password","Precondition: a new test user is created via API, user is not authorized.
-UI: attempt to authorize with empty password is made.
-Verification: The password input is highlighted with a red border.
-User remains on login page.
-"
-"skipped","Sat Dec 05 10:11:31 UTC 2026","Sat Dec 05 10:11:35 UTC 2026","3950","Book Store Automation Suite","UI Tests","tests.ui.BookCoverIntegrityTest","tests.ui.BookCoverIntegrityTest","coversAreKeptAfterSearchByPartialTitle","Covers stay with their books after searching by part of the title","Steps: remember the cover of every book in the full list -> search 'JavaScript'.
+"skipped","Sun Dec 06 09:52:06 UTC 2026","Sun Dec 06 09:52:09 UTC 2026","3095","Book Store Automation Suite","UI Tests","tests.ui.BookCoverIntegrityTest","tests.ui.BookCoverIntegrityTest","coversAreKeptAfterSearchByPartialTitle","Covers stay with their books after searching by part of the title","Steps: remember the cover of every book in the full list -> search 'JavaScript'.
 Expected: every found book keeps the cover it had in the full list.
 
 Known issue: covers are re-assigned by row, e.g. 'Learning JavaScript Design Patterns'
@@ -87,7 +82,66 @@ had the 'Silence' cover in the full list but shows 'Business Design' after the s
 (README, Findings #13). Until it is fixed the test is reported as skipped;
 when the behaviour is fixed, the test fails to remind that the marker must be removed.
 "
-"skipped","Sat Dec 05 10:13:53 UTC 2026","Sat Dec 05 10:14:06 UTC 2026","12854","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithoutCollectionOfIsbns","Adding a book without the collectionOfIsbns field is rejected with a validation error (KNOWN ISSUE)","Precondition: a user is created via API and has a token.
+"passed","Sun Dec 06 09:51:34 UTC 2026","Sun Dec 06 09:51:39 UTC 2026","5026","Book Store Automation Suite","E2E Tests","tests.e2e.AuthorizationTest","tests.e2e.AuthorizationTest","authorizedUserCanLogout","Authorized user can successfully log out","Precondition: A new test user is created via API, user is authorized.
+UI: User clicks the Logout button on the Profile page.
+Verification: User is redirected to the Login page, check that the 'token'
+cookie is cleared/empty. Re-open Profile page directly via URL. Verify that
+application shows unauthenticated state (warning message with Login and Register links).
+Verify that the 'token' cookie remains empty and session was not restored.
+"
+"passed","Sun Dec 06 09:53:34 UTC 2026","Sun Dec 06 09:53:37 UTC 2026","3445","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithUnavailableIsbn","Adding a book with an unavailable ISBN is rejected","Precondition: a user is created via API and has a token.
+Request: POST /BookStore/v1/Books with a non-existent 13-digit ISBN, a malformed ISBN
+and an empty ISBN value.
+Verification: the request is rejected with status 400 and the
+'ISBN supplied is not available in Books Collection!' error (code 1205).
+"
+"skipped","Sun Dec 06 09:52:18 UTC 2026","Sun Dec 06 09:52:22 UTC 2026","3459","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginResponseDoesNotExposePassword","Login response does not expose the user's password (KNOWN ISSUE)","Precondition: a user is created via API.
+Request: POST /Account/v1/Login with the user's credentials.
+Verification (desired behaviour): the response body does not contain the user's password.
+
+Known issue: the application returns the password in plain text (README, Findings #1).
+Until it is fixed the test is reported as skipped; when it is fixed,
+the test fails to remind that the marker must be removed.
+"
+"passed","Sun Dec 06 09:53:05 UTC 2026","Sun Dec 06 09:53:07 UTC 2026","2340","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithDuplicateUsername","Creating a user with an already taken username is rejected","Precondition: a user is created via API.
+Request: POST /Account/v1/User again with the same username.
+Verification: the request is rejected with the 'User exists' error
+(status, error code and message).
+"
+"passed","Sun Dec 06 09:53:19 UTC 2026","Sun Dec 06 09:53:22 UTC 2026","2717","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithUnavailableIsbn","Adding a book with an unavailable ISBN is rejected","Precondition: a user is created via API and has a token.
+Request: POST /BookStore/v1/Books with a non-existent 13-digit ISBN, a malformed ISBN
+and an empty ISBN value.
+Verification: the request is rejected with status 400 and the
+'ISBN supplied is not available in Books Collection!' error (code 1205).
+"
+"passed","Sun Dec 06 09:52:42 UTC 2026","Sun Dec 06 09:52:46 UTC 2026","4248","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookWithIncorrectUserId","Deleting a book with an incorrect userId is rejected","Precondition: a user is created via API, has a token and a book in the collection,
+so only the userId is wrong.
+Request: DELETE /BookStore/v1/Book with an empty and with a non-existent userId.
+Verification: the request is rejected with status 401 and the 'User Id not correct!' error (code 1207);
+the user's collection is unchanged.
+"
+"passed","Sun Dec 06 09:52:37 UTC 2026","Sun Dec 06 09:52:41 UTC 2026","4186","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookWithIncorrectUserId","Deleting a book with an incorrect userId is rejected","Precondition: a user is created via API, has a token and a book in the collection,
+so only the userId is wrong.
+Request: DELETE /BookStore/v1/Book with an empty and with a non-existent userId.
+Verification: the request is rejected with status 401 and the 'User Id not correct!' error (code 1207);
+the user's collection is unchanged.
+"
+"passed","Sun Dec 06 09:52:14 UTC 2026","Sun Dec 06 09:52:17 UTC 2026","2278","Book Store Automation Suite","UI Tests","tests.ui.BookSearchTest","tests.ui.BookSearchTest","searchNonExistingBook","Search with non-existing book","The user is not logged in; the Book Store page is open.
+UI: Non-existing book is entered into the search field.
+Verification: The result is empty.
+"
+"passed","Sun Dec 06 09:51:48 UTC 2026","Sun Dec 06 09:51:53 UTC 2026","4528","Book Store Automation Suite","E2E Tests","tests.e2e.AuthorizationTest","tests.e2e.AuthorizationTest","userCannotLoginWithEmptyPassword","User cannot login with empty password","Precondition: a new test user is created via API, user is not authorized.
+UI: attempt to authorize with empty password is made.
+Verification: The password input is highlighted with a red border.
+User remains on login page.
+"
+"passed","Sun Dec 06 09:51:20 UTC 2026","Sun Dec 06 09:51:33 UTC 2026","13289","Book Store Automation Suite","E2E Tests","tests.e2e.AddBookToCollectionTest","tests.e2e.AddBookToCollectionTest","userAddBookToCollection","User adds a book to collection","Precondition: user is created via API, auth cookies are injected into browser.
+UI: Profile is opened -> navigate to Book Store -> select book ->
+click 'Add To Collection' and close alert.
+Verification: via API (GET /Account/v1/User) verify that the ISBN of the added book
+appeared in the user's collection.
+"
+"skipped","Sun Dec 06 09:53:27 UTC 2026","Sun Dec 06 09:53:29 UTC 2026","2364","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithoutCollectionOfIsbns","Adding a book without the collectionOfIsbns field is rejected with a validation error (KNOWN ISSUE)","Precondition: a user is created via API and has a token.
 Request: POST /BookStore/v1/Books with the userId and without the 'collectionOfIsbns' field.
 Verification (desired behaviour): the input is handled gracefully (no server error,
 no internal details in the body) and rejected with the 'Collection of books required.' error.
@@ -96,43 +150,141 @@ Known issue: the application crashes with HTTP 500 and returns a stack trace
 (README, Findings #9). Until it is fixed the test is reported as skipped;
 when the behaviour is fixed, the test fails to remind that the marker must be removed.
 "
-"passed","Sat Dec 05 10:12:35 UTC 2026","Sat Dec 05 10:12:44 UTC 2026","9075","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithDuplicateUsername","Creating a user with an already taken username is rejected","Precondition: a user is created via API.
-Request: POST /Account/v1/User again with the same username.
-Verification: the request is rejected with the 'User exists' error
-(status, error code and message).
+"passed","Sun Dec 06 09:52:54 UTC 2026","Sun Dec 06 09:52:59 UTC 2026","5050","Book Store Automation Suite","API Tests","tests.api.GetUserApiTest","tests.api.GetUserApiTest","getNewUserInformationHasEmptyBooksCollection","Get information of a new user: the books collection is empty","Precondition: a user is created via API, no books are added.
+Request: GET /Account/v1/User/{userId} with the user's token.
+Verification: status 200; the body contains the username of the user
+and an empty books collection.
 "
-"passed","Sat Dec 05 10:12:21 UTC 2026","Sat Dec 05 10:12:28 UTC 2026","7019","Book Store Automation Suite","API Tests","tests.api.GetUserApiTest","tests.api.GetUserApiTest","getAnotherUsersInformationIsRejected","A user cannot get the information of another user","Precondition: two users are created via API.
+"passed","Sun Dec 06 09:53:01 UTC 2026","Sun Dec 06 09:53:04 UTC 2026","3122","Book Store Automation Suite","API Tests","tests.api.GetUserApiTest","tests.api.GetUserApiTest","getUserWithoutTokenIsRejected","Get user information without a token is rejected","Precondition: a user is created via API.
+Request: GET /Account/v1/User/{userId} without any authorization.
+Verification: the request is rejected with 401, code 1200, 'User not authorized!'.
+"
+"passed","Sun Dec 06 09:53:00 UTC 2026","Sun Dec 06 09:53:03 UTC 2026","2644","Book Store Automation Suite","API Tests","tests.api.GetUserApiTest","tests.api.GetUserApiTest","getNonExistingUserIsRejected","Get information of a non-existing user is rejected","Precondition: a user is created via API.
+Request: GET /Account/v1/User/{userId} with a valid token and an id that does not exist.
+Verification: the request is rejected with 401, code 1207, 'User not found!'.
+
+Known deviation: 401 instead of 404 (README, Findings).
+"
+"passed","Sun Dec 06 09:52:26 UTC 2026","Sun Dec 06 09:52:27 UTC 2026","1122","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithNonExistingUser","Login with a non-existing user does not authenticate anyone","Request: POST /Account/v1/Login with credentials of a user that was never created.
+Verification: no authentication data is returned (empty body).
+
+Known deviation: the application answers 200 instead of an error status (README, Findings).
+"
+"passed","Sun Dec 06 09:53:07 UTC 2026","Sun Dec 06 09:53:07 UTC 2026","302","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithMissingField","Creating a user without a required field is rejected","Request: POST /Account/v1/User with userName and/or password absent from the JSON body.
+Verification: the request is rejected with status 400 and the
+'UserName and Password required' error.
+"
+"passed","Sun Dec 06 09:52:04 UTC 2026","Sun Dec 06 09:52:08 UTC 2026","3200","Book Store Automation Suite","UI Tests","tests.ui.BookStoreTest","tests.ui.BookStoreTest","shouldVerifyBooksPageInitialState","Verify main elements of Books page are displayed","Preconditions: The user is not logged in, and the Book Store page is open.
+Verification of URL, title, books table, search, pagination and columns (Title, Author, Publisher)
+"
+"passed","Sun Dec 06 09:52:12 UTC 2026","Sun Dec 06 09:52:14 UTC 2026","2473","Book Store Automation Suite","UI Tests","tests.ui.BookSearchTest","tests.ui.BookSearchTest","searchBookByPartialText","Search by part of the title","The user is not logged in; the Book Store page is open.
+UI: Part of the title is entered into the search field.
+Verification: The result is not empty; every displayed book contains the entered text.
+"
+"passed","Sun Dec 06 09:52:09 UTC 2026","Sun Dec 06 09:52:12 UTC 2026","2430","Book Store Automation Suite","UI Tests","tests.ui.BookSearchTest","tests.ui.BookSearchTest","searchBookByFullTitle","Search for a book by its full title","Preconditions: The user is not logged in, and the Book Store page is open.
+UI: The full book title is entered into the search field.
+Verification: Only this book remains in the table; no other books are displayed.
+"
+"passed","Sun Dec 06 09:53:28 UTC 2026","Sun Dec 06 09:53:32 UTC 2026","4021","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithUnavailableIsbn","Adding a book with an unavailable ISBN is rejected","Precondition: a user is created via API and has a token.
+Request: POST /BookStore/v1/Books with a non-existent 13-digit ISBN, a malformed ISBN
+and an empty ISBN value.
+Verification: the request is rejected with status 400 and the
+'ISBN supplied is not available in Books Collection!' error (code 1205).
+"
+"passed","Sun Dec 06 09:52:23 UTC 2026","Sun Dec 06 09:52:24 UTC 2026","842","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithEmptyValue","Login with an empty field value does not authenticate the user","Request: POST /Account/v1/Login with an empty string as userName and/or password.
+Verification: no authentication data is returned (empty body).
+
+Known deviation: unlike an absent field, an empty value is not rejected with a
+validation error; the application answers 200 (README, Findings).
+"
+"passed","Sun Dec 06 09:51:53 UTC 2026","Sun Dec 06 09:51:59 UTC 2026","6115","Book Store Automation Suite","E2E Tests","tests.e2e.AuthorizationTest","tests.e2e.AuthorizationTest","userCannotLoginWithWrongPassword","User cannot login with incorrect password","Precondition: a new test user is created via API, user is not authorized.
+UI: attempt to authorize with incorrect password is made.
+Verification: incorrect password message appears on the page.
+User remains on login page.
+"
+"passed","Sun Dec 06 09:53:06 UTC 2026","Sun Dec 06 09:53:06 UTC 2026","316","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithEmptyValue","Creating a user with an empty field value is rejected","Request: POST /Account/v1/User with an empty string as userName and/or password.
+Verification: the request is rejected with status 400 and the
+'UserName and Password required' error.
+"
+"passed","Sun Dec 06 09:52:17 UTC 2026","Sun Dec 06 09:52:18 UTC 2026","308","Book Store Automation Suite","API Tests","tests.api.GetBookApiTest","tests.api.GetBookApiTest","getBookWithUnavailableIsbn","Getting a book with an unavailable ISBN is rejected","Request: GET /BookStore/v1/Book?ISBN=... with a non-existent 13-digit ISBN,
+a malformed ISBN and an empty ISBN.
+Verification: the request is rejected with status 400 and the
+'ISBN supplied is not available in Books Collection!' error (code 1205).
+"
+"passed","Sun Dec 06 09:52:22 UTC 2026","Sun Dec 06 09:52:23 UTC 2026","952","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithEmptyValue","Login with an empty field value does not authenticate the user","Request: POST /Account/v1/Login with an empty string as userName and/or password.
+Verification: no authentication data is returned (empty body).
+
+Known deviation: unlike an absent field, an empty value is not rejected with a
+validation error; the application answers 200 (README, Findings).
+"
+"skipped","Sun Dec 06 09:52:25 UTC 2026","Sun Dec 06 09:52:26 UTC 2026","321","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithMissingField","Login without a required field is rejected with a validation error (KNOWN ISSUE)","Request: POST /Account/v1/Login with userName and/or password absent from the JSON body.
+Verification (desired behaviour): the input is handled gracefully (no server error,
+no internal details in the body) and rejected with the validation error.
+
+Known issue: the application crashes with HTTP 500 and returns a stack trace
+(README, Findings #5). Until it is fixed the test is reported as skipped;
+when the behaviour is fixed, the test fails to remind that the marker must be removed.
+"
+"passed","Sun Dec 06 09:53:23 UTC 2026","Sun Dec 06 09:53:25 UTC 2026","2287","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithIncorrectUserId","Adding a book with an incorrect userId is rejected","Precondition: a user is created via API and has a token, so only the userId is wrong.
+Request: POST /BookStore/v1/Books with an empty and with a non-existent userId.
+Verification: the request is rejected with status 401 and the 'User Id not correct!' error (code 1207).
+"
+"passed","Sun Dec 06 09:52:53 UTC 2026","Sun Dec 06 09:53:00 UTC 2026","6572","Book Store Automation Suite","API Tests","tests.api.GetUserApiTest","tests.api.GetUserApiTest","getAnotherUsersInformationIsRejected","A user cannot get the information of another user","Precondition: two users are created via API.
 Request: GET /Account/v1/User/{userId} with the token of the first user and the id of the second.
 Verification: the request is rejected with 401, code 1207, 'User not found!',
 and nothing about the second user is returned.
 
 Known deviation: 401 instead of 403 or 404 (README, Findings).
 "
-"passed","Sat Dec 05 10:11:33 UTC 2026","Sat Dec 05 10:11:36 UTC 2026","3243","Book Store Automation Suite","UI Tests","tests.ui.GuestAccessTest","tests.ui.GuestAccessTest","unauthorizedUserSeesLoginButton","Unauthorized user sees Login button","Precondition: user is unauthorized (no session).
-UI: Book Store page is opened.
-Verification: Login button is visible on the page.
+"passed","Sun Dec 06 09:53:15 UTC 2026","Sun Dec 06 09:53:18 UTC 2026","3091","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithEmptyCollection","Adding a book with an empty collection of ISBNs is rejected","Precondition: a user is created via API and has a token.
+Request: POST /BookStore/v1/Books with the userId and an empty collectionOfIsbns array.
+Verification: the request is rejected with status 400 and the
+'Collection of books required.' error (code 1207).
 "
-"passed","Sat Dec 05 10:13:29 UTC 2026","Sat Dec 05 10:13:47 UTC 2026","18058","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithIncorrectUserId","Adding a book with an incorrect userId is rejected","Precondition: a user is created via API and has a token, so only the userId is wrong.
-Request: POST /BookStore/v1/Books with an empty and with a non-existent userId.
-Verification: the request is rejected with status 401 and the 'User Id not correct!' error (code 1207).
+"passed","Sun Dec 06 09:52:17 UTC 2026","Sun Dec 06 09:52:20 UTC 2026","2887","Book Store Automation Suite","API Tests","tests.api.GenerateTokenApiTest","tests.api.GenerateTokenApiTest","generateTokenWithInvalidPassword","Generating a token with an invalid password fails","Precondition: a user is created via API.
+Request: POST /Account/v1/GenerateToken with the correct username and a wrong password.
+Verification: authorization fails: status 'Failed', result 'User authorization failed.',
+and no token is issued.
 "
-"passed","Sat Dec 05 10:13:38 UTC 2026","Sat Dec 05 10:13:58 UTC 2026","20842","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithUnavailableIsbn","Adding a book with an unavailable ISBN is rejected","Precondition: a user is created via API and has a token.
+"passed","Sun Dec 06 09:53:23 UTC 2026","Sun Dec 06 09:53:27 UTC 2026","4375","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithUnavailableIsbn","Adding a book with an unavailable ISBN is rejected","Precondition: a user is created via API and has a token.
 Request: POST /BookStore/v1/Books with a non-existent 13-digit ISBN, a malformed ISBN
 and an empty ISBN value.
 Verification: the request is rejected with status 400 and the
 'ISBN supplied is not available in Books Collection!' error (code 1205).
 "
-"passed","Sat Dec 05 10:11:53 UTC 2026","Sat Dec 05 10:11:55 UTC 2026","1661","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithNonExistingUser","Login with a non-existing user does not authenticate anyone","Request: POST /Account/v1/Login with credentials of a user that was never created.
+"passed","Sun Dec 06 09:52:34 UTC 2026","Sun Dec 06 09:52:41 UTC 2026","6665","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookNotInCollection","Deleting a book that is not in the collection is rejected","Precondition: a user is created via API and has one book in the collection.
+Request: DELETE /BookStore/v1/Book with an ISBN that is not in the collection:
+a catalog book the user does not own, a non-existent 13-digit ISBN and an empty ISBN value.
+Verification: the request is rejected with status 400 and the
+'ISBN supplied is not available in User's Collection!' error (code 1206);
+the user's collection is unchanged.
+"
+"passed","Sun Dec 06 09:52:27 UTC 2026","Sun Dec 06 09:52:34 UTC 2026","6542","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookFromAnotherUserCollection","A user cannot delete a book from the collection of another user","Precondition: user A is created via API and has a book in the collection;
+user B is a separate user with their own valid token.
+Request: DELETE /BookStore/v1/Book with the token of user B, the userId of user A
+and the ISBN of the book of user A.
+Verification: the request is rejected with status 401 and the 'User not authorized!' error (code 1200);
+the book is still in the collection of user A (nothing was deleted).
+"
+"passed","Sun Dec 06 09:52:49 UTC 2026","Sun Dec 06 09:52:53 UTC 2026","3917","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookNotInCollection","Deleting a book that is not in the collection is rejected","Precondition: a user is created via API and has one book in the collection.
+Request: DELETE /BookStore/v1/Book with an ISBN that is not in the collection:
+a catalog book the user does not own, a non-existent 13-digit ISBN and an empty ISBN value.
+Verification: the request is rejected with status 400 and the
+'ISBN supplied is not available in User's Collection!' error (code 1206);
+the user's collection is unchanged.
+"
+"passed","Sun Dec 06 09:52:17 UTC 2026","Sun Dec 06 09:52:17 UTC 2026","460","Book Store Automation Suite","API Tests","tests.api.GetBookApiTest","tests.api.GetBookApiTest","getBookWithUnavailableIsbn","Getting a book with an unavailable ISBN is rejected","Request: GET /BookStore/v1/Book?ISBN=... with a non-existent 13-digit ISBN,
+a malformed ISBN and an empty ISBN.
+Verification: the request is rejected with status 400 and the
+'ISBN supplied is not available in Books Collection!' error (code 1205).
+"
+"passed","Sun Dec 06 09:52:24 UTC 2026","Sun Dec 06 09:52:25 UTC 2026","1034","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithEmptyValue","Login with an empty field value does not authenticate the user","Request: POST /Account/v1/Login with an empty string as userName and/or password.
 Verification: no authentication data is returned (empty body).
 
-Known deviation: the application answers 200 instead of an error status (README, Findings).
+Known deviation: unlike an absent field, an empty value is not rejected with a
+validation error; the application answers 200 (README, Findings).
 "
-"passed","Sat Dec 05 10:11:17 UTC 2026","Sat Dec 05 10:11:23 UTC 2026","5586","Book Store Automation Suite","E2E Tests","tests.e2e.AuthorizationTest","tests.e2e.AuthorizationTest","userCannotLoginWithWrongPassword","User cannot login with incorrect password","Precondition: a new test user is created via API, user is not authorized.
-UI: attempt to authorize with incorrect password is made.
-Verification: incorrect password message appears on the page.
-User remains on login page.
-"
-"skipped","Sat Dec 05 10:14:15 UTC 2026","Sat Dec 05 10:14:25 UTC 2026","9751","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithoutUserId","Adding a book without the userId field is rejected with a validation error (KNOWN ISSUE)","Precondition: a user is created via API and has a token.
+"skipped","Sun Dec 06 09:53:31 UTC 2026","Sun Dec 06 09:53:34 UTC 2026","2691","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithoutUserId","Adding a book without the userId field is rejected with a validation error (KNOWN ISSUE)","Precondition: a user is created via API and has a token.
 Request: POST /BookStore/v1/Books without the 'userId' field in the body.
 Verification (desired behaviour): the input is handled gracefully (no server error,
 no internal details in the body) and rejected with the 'User Id not correct!' error.
@@ -141,71 +293,12 @@ Known issue: the application crashes with HTTP 500 and returns a stack trace
 (README, Findings #8). Until it is fixed the test is reported as skipped;
 when the behaviour is fixed, the test fails to remind that the marker must be removed.
 "
-"passed","Sat Dec 05 10:11:29 UTC 2026","Sat Dec 05 10:11:33 UTC 2026","4077","Book Store Automation Suite","UI Tests","tests.ui.BookStoreTest","tests.ui.BookStoreTest","shouldVerifyBooksPageInitialState","Verify main elements of Books page are displayed","Preconditions: The user is not logged in, and the Book Store page is open.
-Verification of URL, title, books table, search, pagination and columns (Title, Author, Publisher)
-"
-"passed","Sat Dec 05 10:12:12 UTC 2026","Sat Dec 05 10:12:15 UTC 2026","3462","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookWithIncorrectUserId","Deleting a book with an incorrect userId is rejected","Precondition: a user is created via API, has a token and a book in the collection,
-so only the userId is wrong.
-Request: DELETE /BookStore/v1/Book with an empty and with a non-existent userId.
-Verification: the request is rejected with status 401 and the 'User Id not correct!' error (code 1207);
-the user's collection is unchanged.
-"
-"skipped","Sat Dec 05 10:11:53 UTC 2026","Sat Dec 05 10:11:53 UTC 2026","332","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithMissingField","Login without a required field is rejected with a validation error (KNOWN ISSUE)","Request: POST /Account/v1/Login with userName and/or password absent from the JSON body.
-Verification (desired behaviour): the input is handled gracefully (no server error,
-no internal details in the body) and rejected with the validation error.
-
-Known issue: the application crashes with HTTP 500 and returns a stack trace
-(README, Findings #5). Until it is fixed the test is reported as skipped;
-when the behaviour is fixed, the test fails to remind that the marker must be removed.
-"
-"passed","Sat Dec 05 10:12:37 UTC 2026","Sat Dec 05 10:12:38 UTC 2026","341","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithMissingField","Creating a user without a required field is rejected","Request: POST /Account/v1/User with userName and/or password absent from the JSON body.
+"passed","Sun Dec 06 09:52:27 UTC 2026","Sun Dec 06 09:52:33 UTC 2026","6677","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteAlreadyDeletedBook","Deleting the same book twice: the second request is rejected","Precondition: a user is created via API, the book is added and then deleted.
+Request: DELETE /BookStore/v1/Book with the same ISBN again.
 Verification: the request is rejected with status 400 and the
-'UserName and Password required' error.
+'ISBN supplied is not available in User's Collection!' error (code 1206).
 "
-"passed","Sat Dec 05 10:10:45 UTC 2026","Sat Dec 05 10:10:55 UTC 2026","10231","Book Store Automation Suite","E2E Tests","tests.e2e.DeleteBookFromCollectionTest","tests.e2e.DeleteBookFromCollectionTest","deleteBookFromCollection","Authorized user deletes a book from collection","Precondition: user is created via API, token is generated, 1 book is added to collection.
-UI: profile is opened via cookie injection, book is deleted via Trash icon
-with confirmation in modal window.
-Expected: book disappears from table on UI, and books array in GET /User becomes empty.
-"
-"passed","Sat Dec 05 10:11:44 UTC 2026","Sat Dec 05 10:11:45 UTC 2026","573","Book Store Automation Suite","API Tests","tests.api.GetBookApiTest","tests.api.GetBookApiTest","getBookWithUnavailableIsbn","Getting a book with an unavailable ISBN is rejected","Request: GET /BookStore/v1/Book?ISBN=... with a non-existent 13-digit ISBN,
-a malformed ISBN and an empty ISBN.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in Books Collection!' error (code 1205).
-"
-"passed","Sat Dec 05 10:11:45 UTC 2026","Sat Dec 05 10:11:45 UTC 2026","360","Book Store Automation Suite","API Tests","tests.api.GetBookApiTest","tests.api.GetBookApiTest","getBookWithUnavailableIsbn","Getting a book with an unavailable ISBN is rejected","Request: GET /BookStore/v1/Book?ISBN=... with a non-existent 13-digit ISBN,
-a malformed ISBN and an empty ISBN.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in Books Collection!' error (code 1205).
-"
-"passed","Sat Dec 05 10:10:56 UTC 2026","Sat Dec 05 10:11:02 UTC 2026","5513","Book Store Automation Suite","E2E Tests","tests.e2e.AuthorizationTest","tests.e2e.AuthorizationTest","authorizedUserCanLogout","Authorized user can successfully log out","Precondition: A new test user is created via API, user is authorized.
-UI: User clicks the Logout button on the Profile page.
-Verification: User is redirected to the Login page, check that the 'token'
-cookie is cleared/empty. Re-open Profile page directly via URL. Verify that
-application shows unauthenticated state (warning message with Login and Register links).
-Verify that the 'token' cookie remains empty and session was not restored.
-"
-"passed","Sat Dec 05 10:12:10 UTC 2026","Sat Dec 05 10:12:14 UTC 2026","4200","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookNotInCollection","Deleting a book that is not in the collection is rejected","Precondition: a user is created via API and has one book in the collection.
-Request: DELETE /BookStore/v1/Book with an ISBN that is not in the collection:
-a catalog book the user does not own, a non-existent 13-digit ISBN and an empty ISBN value.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in User's Collection!' error (code 1206);
-the user's collection is unchanged.
-"
-"skipped","Sat Dec 05 10:11:46 UTC 2026","Sat Dec 05 10:11:49 UTC 2026","3375","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginResponseDoesNotExposePassword","Login response does not expose the user's password (KNOWN ISSUE)","Precondition: a user is created via API.
-Request: POST /Account/v1/Login with the user's credentials.
-Verification (desired behaviour): the response body does not contain the user's password.
-
-Known issue: the application returns the password in plain text (README, Findings #1).
-Until it is fixed the test is reported as skipped; when it is fixed,
-the test fails to remind that the marker must be removed.
-"
-"passed","Sat Dec 05 10:13:11 UTC 2026","Sat Dec 05 10:13:29 UTC 2026","17722","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithUnavailableIsbn","Adding a book with an unavailable ISBN is rejected","Precondition: a user is created via API and has a token.
-Request: POST /BookStore/v1/Books with a non-existent 13-digit ISBN, a malformed ISBN
-and an empty ISBN value.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in Books Collection!' error (code 1205).
-"
-"skipped","Sat Dec 05 10:12:20 UTC 2026","Sat Dec 05 10:12:23 UTC 2026","2779","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookWithoutUserId","Deleting a book without the userId field is rejected with a validation error (KNOWN ISSUE)","Precondition: a user is created via API, has a token and a book in the collection.
+"skipped","Sun Dec 06 09:52:50 UTC 2026","Sun Dec 06 09:52:53 UTC 2026","2878","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookWithoutUserId","Deleting a book without the userId field is rejected with a validation error (KNOWN ISSUE)","Precondition: a user is created via API, has a token and a book in the collection.
 Request: DELETE /BookStore/v1/Book with the isbn and without the 'userId' field in the body.
 Verification (desired behaviour): the input is handled gracefully (no server error,
 no internal details in the body) and rejected with the same error as an empty userId:
@@ -215,30 +308,11 @@ Known issue: the application crashes with HTTP 500 and returns an HTML page with
 (README, Findings #12). Until it is fixed the test is reported as skipped;
 when the behaviour is fixed, the test fails to remind that the marker must be removed.
 "
-"passed","Sat Dec 05 10:11:24 UTC 2026","Sat Dec 05 10:11:29 UTC 2026","4189","Book Store Automation Suite","UI Tests","tests.ui.BookDetailsTest","tests.ui.BookDetailsTest","shouldVerifyBooksDetails","Verify book details page content and URL","Preconditions: User is not logged in; the Book Store page is open.
-UI: Click on the book in the table.
-Verification: The page for that specific book opens (check URL); the title, author, publisher,
-a non-empty description, and ISBN are displayed.
+"passed","Sun Dec 06 09:53:19 UTC 2026","Sun Dec 06 09:53:21 UTC 2026","2181","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithIncorrectUserId","Adding a book with an incorrect userId is rejected","Precondition: a user is created via API and has a token, so only the userId is wrong.
+Request: POST /BookStore/v1/Books with an empty and with a non-existent userId.
+Verification: the request is rejected with status 401 and the 'User Id not correct!' error (code 1207).
 "
-"passed","Sat Dec 05 10:11:51 UTC 2026","Sat Dec 05 10:11:52 UTC 2026","1178","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithEmptyValue","Login with an empty field value does not authenticate the user","Request: POST /Account/v1/Login with an empty string as userName and/or password.
-Verification: no authentication data is returned (empty body).
-
-Known deviation: unlike an absent field, an empty value is not rejected with a
-validation error; the application answers 200 (README, Findings).
-"
-"passed","Sat Dec 05 10:11:49 UTC 2026","Sat Dec 05 10:11:49 UTC 2026","888","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithEmptyValue","Login with an empty field value does not authenticate the user","Request: POST /Account/v1/Login with an empty string as userName and/or password.
-Verification: no authentication data is returned (empty body).
-
-Known deviation: unlike an absent field, an empty value is not rejected with a
-validation error; the application answers 200 (README, Findings).
-"
-"passed","Sat Dec 05 10:14:05 UTC 2026","Sat Dec 05 10:14:25 UTC 2026","19332","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithUnavailableIsbn","Adding a book with an unavailable ISBN is rejected","Precondition: a user is created via API and has a token.
-Request: POST /BookStore/v1/Books with a non-existent 13-digit ISBN, a malformed ISBN
-and an empty ISBN value.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in Books Collection!' error (code 1205).
-"
-"skipped","Sat Dec 05 10:11:24 UTC 2026","Sat Dec 05 10:11:31 UTC 2026","6390","Book Store Automation Suite","UI Tests","tests.ui.BookCoverIntegrityTest","tests.ui.BookCoverIntegrityTest","coverIsKeptAfterSearchByFullTitle","Cover image stays with its book after searching by full title","Known defect: covers are bound to grid rows (the site cycles through 4 images by row index).
+"skipped","Sun Dec 06 09:52:01 UTC 2026","Sun Dec 06 09:52:06 UTC 2026","4719","Book Store Automation Suite","UI Tests","tests.ui.BookCoverIntegrityTest","tests.ui.BookCoverIntegrityTest","coverIsKeptAfterSearchByFullTitle","Cover image stays with its book after searching by full title","Known defect: covers are bound to grid rows (the site cycles through 4 images by row index).
 Steps: remember the cover of every book in the full list -> search several books by full title.
 Only books whose cover differs from the first row's cover are searched: a found book
 lands in row 1, so a book with the same cover as row 1 would pass even with the defect.
@@ -247,101 +321,27 @@ Actual (defect): it shows the cover of row 1 (README, Findings #13).
 Until it is fixed the test is reported as skipped;
 when the behaviour is fixed, the test fails to remind that the marker must be removed.
 "
-"passed","Sat Dec 05 10:11:41 UTC 2026","Sat Dec 05 10:11:44 UTC 2026","2861","Book Store Automation Suite","UI Tests","tests.ui.BookSearchTest","tests.ui.BookSearchTest","searchNonExistingBook","Search with non-existing book","The user is not logged in; the Book Store page is open.
-UI: Non-existing book is entered into the search field.
-Verification: The result is empty.
-"
-"passed","Sat Dec 05 10:12:56 UTC 2026","Sat Dec 05 10:13:06 UTC 2026","10071","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithEmptyCollection","Adding a book with an empty collection of ISBNs is rejected","Precondition: a user is created via API and has a token.
-Request: POST /BookStore/v1/Books with the userId and an empty collectionOfIsbns array.
-Verification: the request is rejected with status 400 and the
-'Collection of books required.' error (code 1207).
-"
-"passed","Sat Dec 05 10:12:37 UTC 2026","Sat Dec 05 10:12:37 UTC 2026","338","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithEmptyValue","Creating a user with an empty field value is rejected","Request: POST /Account/v1/User with an empty string as userName and/or password.
+"passed","Sun Dec 06 09:53:06 UTC 2026","Sun Dec 06 09:53:07 UTC 2026","315","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithMissingField","Creating a user without a required field is rejected","Request: POST /Account/v1/User with userName and/or password absent from the JSON body.
 Verification: the request is rejected with status 400 and the
 'UserName and Password required' error.
 "
-"skipped","Sat Dec 05 10:11:45 UTC 2026","Sat Dec 05 10:11:46 UTC 2026","615","Book Store Automation Suite","API Tests","tests.api.GetBookApiTest","tests.api.GetBookApiTest","getBookWithoutIsbnParameter","Getting a book without the ISBN parameter is rejected with a validation error (KNOWN ISSUE)","Request: GET /BookStore/v1/Book without the ISBN query parameter.
-Verification (desired behaviour): the input is handled gracefully (no server error,
-no internal details in the body) and rejected with the 'ISBN not available' error.
-
-Known issue: the application crashes with HTTP 500 and returns a stack trace
-(README, Findings #7). Until it is fixed the test is reported as skipped;
-when the behaviour is fixed, the test fails to remind that the marker must be removed.
-"
-"passed","Sat Dec 05 10:12:29 UTC 2026","Sat Dec 05 10:12:33 UTC 2026","3375","Book Store Automation Suite","API Tests","tests.api.GetUserApiTest","tests.api.GetUserApiTest","getUserWithoutTokenIsRejected","Get user information without a token is rejected","Precondition: a user is created via API.
-Request: GET /Account/v1/User/{userId} without any authorization.
-Verification: the request is rejected with 401, code 1200, 'User not authorized!'.
-"
-"passed","Sat Dec 05 10:11:52 UTC 2026","Sat Dec 05 10:11:56 UTC 2026","4081","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithInvalidPassword","Login with an invalid password does not authenticate the user","Precondition: a user is created via API.
-Request: POST /Account/v1/Login with the correct username and a wrong password.
- Verification: no authentication data is returned (empty body).
-
-Known deviation: the application answers 200 instead of an error status (README, Findings).
-"
-"passed","Sat Dec 05 10:11:45 UTC 2026","Sat Dec 05 10:11:45 UTC 2026","336","Book Store Automation Suite","API Tests","tests.api.GetBookApiTest","tests.api.GetBookApiTest","getBookWithUnavailableIsbn","Getting a book with an unavailable ISBN is rejected","Request: GET /BookStore/v1/Book?ISBN=... with a non-existent 13-digit ISBN,
+"passed","Sun Dec 06 09:52:17 UTC 2026","Sun Dec 06 09:52:17 UTC 2026","323","Book Store Automation Suite","API Tests","tests.api.GetBookApiTest","tests.api.GetBookApiTest","getBookWithUnavailableIsbn","Getting a book with an unavailable ISBN is rejected","Request: GET /BookStore/v1/Book?ISBN=... with a non-existent 13-digit ISBN,
 a malformed ISBN and an empty ISBN.
 Verification: the request is rejected with status 400 and the
 'ISBN supplied is not available in Books Collection!' error (code 1205).
 "
-"passed","Sat Dec 05 10:14:28 UTC 2026","Sat Dec 05 10:14:40 UTC 2026","11722","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithUnavailableIsbn","Adding a book with an unavailable ISBN is rejected","Precondition: a user is created via API and has a token.
-Request: POST /BookStore/v1/Books with a non-existent 13-digit ISBN, a malformed ISBN
-and an empty ISBN value.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in Books Collection!' error (code 1205).
+"passed","Sun Dec 06 09:52:08 UTC 2026","Sun Dec 06 09:52:10 UTC 2026","2696","Book Store Automation Suite","UI Tests","tests.ui.GuestAccessTest","tests.ui.GuestAccessTest","unauthorizedUserSeesLoginButton","Unauthorized user sees Login button","Precondition: user is unauthorized (no session).
+UI: Book Store page is opened.
+Verification: Login button is visible on the page.
 "
-"passed","Sat Dec 05 10:12:05 UTC 2026","Sat Dec 05 10:12:09 UTC 2026","4177","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookNotInCollection","Deleting a book that is not in the collection is rejected","Precondition: a user is created via API and has one book in the collection.
-Request: DELETE /BookStore/v1/Book with an ISBN that is not in the collection:
-a catalog book the user does not own, a non-existent 13-digit ISBN and an empty ISBN value.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in User's Collection!' error (code 1206);
-the user's collection is unchanged.
+"passed","Sun Dec 06 09:51:40 UTC 2026","Sun Dec 06 09:51:47 UTC 2026","7521","Book Store Automation Suite","E2E Tests","tests.e2e.AuthorizationTest","tests.e2e.AuthorizationTest","authorizedUserSeesUsernameAndProfileIcon","Authorized user sees their name and profile icon","Precondition: a new test user is created via API, user is authorized
+(session is established). UI: Book Store page is opened.
+Verification: Login button is not visible on the page, user name on the page
+matches the one used for login.
 "
-"skipped","Sat Dec 05 10:11:52 UTC 2026","Sat Dec 05 10:11:53 UTC 2026","366","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithMissingField","Login without a required field is rejected with a validation error (KNOWN ISSUE)","Request: POST /Account/v1/Login with userName and/or password absent from the JSON body.
-Verification (desired behaviour): the input is handled gracefully (no server error,
-no internal details in the body) and rejected with the validation error.
+"passed","Sun Dec 06 09:52:23 UTC 2026","Sun Dec 06 09:52:25 UTC 2026","2808","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithInvalidPassword","Login with an invalid password does not authenticate the user","Precondition: a user is created via API.
+Request: POST /Account/v1/Login with the correct username and a wrong password.
+ Verification: no authentication data is returned (empty body).
 
-Known issue: the application crashes with HTTP 500 and returns a stack trace
-(README, Findings #5). Until it is fixed the test is reported as skipped;
-when the behaviour is fixed, the test fails to remind that the marker must be removed.
-"
-"passed","Sat Dec 05 10:12:38 UTC 2026","Sat Dec 05 10:12:54 UTC 2026","15425","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookAlreadyInCollection","Adding a book that is already in the collection is rejected","Precondition: a user is created via API and the book is already added to the collection.
-Request: POST /BookStore/v1/Books with the same ISBN again.
-Verification: the request is rejected with status 400 and the
-'ISBN already present in the User's Collection!' error (code 1210).
-"
-"passed","Sat Dec 05 10:12:38 UTC 2026","Sat Dec 05 10:12:38 UTC 2026","339","Book Store Automation Suite","API Tests","tests.api.CreateUserApiTest","tests.api.CreateUserApiTest","createUserWithMissingField","Creating a user without a required field is rejected","Request: POST /Account/v1/User with userName and/or password absent from the JSON body.
-Verification: the request is rejected with status 400 and the
-'UserName and Password required' error.
-"
-"passed","Sat Dec 05 10:11:44 UTC 2026","Sat Dec 05 10:11:48 UTC 2026","3358","Book Store Automation Suite","API Tests","tests.api.GenerateTokenApiTest","tests.api.GenerateTokenApiTest","generateTokenWithInvalidPassword","Generating a token with an invalid password fails","Precondition: a user is created via API.
-Request: POST /Account/v1/GenerateToken with the correct username and a wrong password.
-Verification: authorization fails: status 'Failed', result 'User authorization failed.',
-and no token is issued.
-"
-"passed","Sat Dec 05 10:12:29 UTC 2026","Sat Dec 05 10:12:31 UTC 2026","2439","Book Store Automation Suite","API Tests","tests.api.GetUserApiTest","tests.api.GetUserApiTest","getNonExistingUserIsRejected","Get information of a non-existing user is rejected","Precondition: a user is created via API.
-Request: GET /Account/v1/User/{userId} with a valid token and an id that does not exist.
-Verification: the request is rejected with 401, code 1207, 'User not found!'.
-
-Known deviation: 401 instead of 404 (README, Findings).
-"
-"passed","Sat Dec 05 10:11:55 UTC 2026","Sat Dec 05 10:12:03 UTC 2026","8410","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteAlreadyDeletedBook","Deleting the same book twice: the second request is rejected","Precondition: a user is created via API, the book is added and then deleted.
-Request: DELETE /BookStore/v1/Book with the same ISBN again.
-Verification: the request is rejected with status 400 and the
-'ISBN supplied is not available in User's Collection!' error (code 1206).
-"
-"passed","Sat Dec 05 10:12:07 UTC 2026","Sat Dec 05 10:12:11 UTC 2026","3532","Book Store Automation Suite","API Tests","tests.api.DeleteBookApiTest","tests.api.DeleteBookApiTest","deleteBookWithIncorrectUserId","Deleting a book with an incorrect userId is rejected","Precondition: a user is created via API, has a token and a book in the collection,
-so only the userId is wrong.
-Request: DELETE /BookStore/v1/Book with an empty and with a non-existent userId.
-Verification: the request is rejected with status 401 and the 'User Id not correct!' error (code 1207);
-the user's collection is unchanged.
-"
-"passed","Sat Dec 05 10:11:49 UTC 2026","Sat Dec 05 10:11:51 UTC 2026","1347","Book Store Automation Suite","API Tests","tests.api.LoginApiTest","tests.api.LoginApiTest","loginWithEmptyValue","Login with an empty field value does not authenticate the user","Request: POST /Account/v1/Login with an empty string as userName and/or password.
-Verification: no authentication data is returned (empty body).
-
-Known deviation: unlike an absent field, an empty value is not rejected with a
-validation error; the application answers 200 (README, Findings).
-"
-"passed","Sat Dec 05 10:13:09 UTC 2026","Sat Dec 05 10:13:23 UTC 2026","14374","Book Store Automation Suite","API Tests","tests.api.AddBookApiTest","tests.api.AddBookApiTest","addBookWithIncorrectUserId","Adding a book with an incorrect userId is rejected","Precondition: a user is created via API and has a token, so only the userId is wrong.
-Request: POST /BookStore/v1/Books with an empty and with a non-existent userId.
-Verification: the request is rejected with status 401 and the 'User Id not correct!' error (code 1207).
+Known deviation: the application answers 200 instead of an error status (README, Findings).
 "
