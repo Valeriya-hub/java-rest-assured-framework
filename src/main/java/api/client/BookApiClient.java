@@ -107,4 +107,12 @@ public class BookApiClient {
         }
         return request;
     }
+
+    @Step("API: Send replace book request, ISBN in path = {isbnInPath}")
+    public Response sendReplaceBookRequest(String token, String isbnInPath, Object body) {
+        return authorizedJson(token)
+                .body(body)
+                .when()
+                .put("/BookStore/v1/Books/{isbn}", isbnInPath);
+    }
 }
