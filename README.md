@@ -201,6 +201,35 @@ each test needs.
 
 > **Note on Edge in CI:** Edge run with `--no-sandbox` flag in the GitHub Actions Linux environment to bypass AppArmor security restrictions and container memory limits.
 
+## Handling infrastructure flakiness
+
+The nightly run executes the suite on Chrome, Edge and Firefox against the shared public demo
+site (demoqa.com), so it occasionally hits problems that have nothing to do with the product
+under test, for example a freshly started Edge not answering within the page load timeout
+(`Timed out receiving message from renderer`).
+
+To keep such failures from masking real defects, the framework has a narrow retry policy:
+
+- `listener.InfraRetryAnalyzer` retries a failed test **once**, and only when the error (or one
+  of its causes) matches a known browser-infrastructure signature:
+  `Timed out receiving message from renderer`, `Chrome instance exited`, `session not created`.
+- Assertion failures, locator errors and any other exception are **never** retried.
+- `listener.RetryTransformer` attaches the analyzer to every `@Test`, so tests do not need a
+  `retryAnalyzer` attribute. It is registered in `testng.xml` (`<listeners>`), because TestNG
+  ignores annotation transformers declared via `@Listeners`.
+- Every retried attempt stays visible in the Allure report (the **Retries** tab) and a warning
+  is written to the log, so retries are tracked rather than hidden.
+
+To disable retries, remove the `<listener class-name="listener.RetryTransformer"/>` entry
+from `testng.xml`.
+
+### Failure diagnostics
+
+On any UI test failure `AllureAttachmentListener` attaches the screenshot, page source, current
+URL, browser console log, names of the cookies present in the browser and, on Chromium browsers,
+the network log of the demoqa API calls (status codes and timings). In the nightly workflow, a
+failed Edge job additionally uploads the `msedgedriver` log and prints runner diagnostics.
+
 ## Environment Configuration
 
 Base URLs and other environment-specific settings are externalized into per-environment properties files, so the same test suite can run against different environments without touching the code. 
