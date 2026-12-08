@@ -76,12 +76,14 @@ java-rest-assured-framework/
 * **`DeleteBookApiTest`**: Verifies book removal from user collection, including validation of required parameters and error scenarios.
 * **`GetBookApiTest`**: Checks fetching individual book details by ISBN and error handling for missing parameters.
 * **`GetBooksApiTest`**: Validates retrieving the complete list of available books from the bookstore.
+* **`ReplaceBookApiTest`**: Validates replacing an existing book in a user's collection (including JSON schema validation), as well as negative and authorization scenarios such as duplicate or non-existent ISBNs, books absent from the user's collection, missing required fields, invalid userId, and attempts to modify another user's collection.
 
 ### UI Tests (`tests.ui`)
 * **`BookDetailsTest`**: Verifies book details view, correct metadata display, and UI element rendering on the book details page.
 * **`BookSearchTest`**: Validates search filtering functionality and real-time results updates in the Book Store.
 * **`BookStoreTest`**: Checks initial state, layout rendering, and pagination elements on the main Book Store page.
 * **`GuestAccessTest`**: Verifies UI behavior, visibility of restrictions, and login button availability for unauthenticated visitors.
+* **`BookCoverIntegrityTest`**: Verifies that book cover images stay bound to their respective books rather than grid row indexes after filtering by full or partial title (marked with KnownIssue to track Findings #13).
 
 ### End-to-End (E2E) Tests (`tests.e2e`)
 * **`AddBookToCollectionTest`**: Combines API-based user setup with UI verification of adding a book to the user's profile collection.

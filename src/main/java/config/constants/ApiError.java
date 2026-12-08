@@ -33,4 +33,7 @@ public record ApiError(int status, String code, String message) {
 
     public static final ApiError ISBN_NOT_IN_COLLECTION =
             new ApiError(400, "1206", "ISBN supplied is not available in User's Collection!");
+
+    public static final ApiError REQUEST_BODY_INVALID =
+            new ApiError(400, "1207", "Request Body is Invalid!");
 }
