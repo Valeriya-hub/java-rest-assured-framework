@@ -1,6 +1,7 @@
 package tests.ui;
 
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.assertj.core.api.SoftAssertions;
@@ -16,12 +17,13 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Epic("Book Catalog")
 public class BookCoverIntegrityTest extends BaseTest {
     private static final String KNOWN_ISSUE =
             "demoqa: book covers are bound to the grid row, not to the book";
     private static final int BOOKS_TO_SEARCH = 3;
 
-    @Feature("Book Store")
+    @Feature("Book Store UI")
     @Story("Search keeps book data consistent")
     @Test(
             description = "Cover image stays with its book after searching by full title",
@@ -72,7 +74,7 @@ public class BookCoverIntegrityTest extends BaseTest {
         });
     }
 
-    @Feature("Book Store")
+    @Feature("Book Store UI")
     @Story("Search keeps book data consistent")
     @Test(
             description = "Covers stay with their books after searching by part of the title",

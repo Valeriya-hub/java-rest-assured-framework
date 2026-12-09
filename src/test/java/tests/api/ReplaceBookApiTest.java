@@ -5,10 +5,11 @@ import api.model.BookResponse;
 import api.model.ReplaceBookRequest;
 import api.model.ReplaceBookResponse;
 import config.constants.ApiError;
-import data.Book;
-import data.ReplaceBookPayloadProviders;
-import data.TestUser;
+import data.model.Book;
+import data.provider.ReplaceBookPayloadProviders;
+import data.model.TestUser;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -24,6 +25,7 @@ import static api.assertions.BookAssertions.assertValidBooksCollection;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Book Collection")
 public class ReplaceBookApiTest extends BaseApiTest {
     private static final String SCHEMA = "schemas/replace-book-response.json";
     // BOOK_1 is the book the user owns, BOOK_2 is the book it is replaced with.
@@ -48,7 +50,7 @@ public class ReplaceBookApiTest extends BaseApiTest {
                 .containsExactly(BOOK_1.isbn());
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Replace book in the user collection")
     @Test(
             description = "Replace a book in the collection with another available book",
@@ -92,7 +94,7 @@ public class ReplaceBookApiTest extends BaseApiTest {
         });
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Replace book - contract")
     @Test(
             description = "The replace book response matches the JSON schema",
@@ -120,7 +122,7 @@ public class ReplaceBookApiTest extends BaseApiTest {
         assertSoftly(softly -> assertValidBooksCollection(softly, body.books()));
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Replace book - negative scenarios")
     @Test(
             description = "Replacing a book that is not allowed for the collection is rejected",
@@ -147,7 +149,7 @@ public class ReplaceBookApiTest extends BaseApiTest {
         assertCollectionIsStillBook1(user, "The rejected request must leave the collection unchanged (no duplicate)");
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Replace book - negative scenarios")
     @Test(
             description = "Replacing a book with an ISBN that does not exist in the system is rejected",
@@ -170,7 +172,7 @@ public class ReplaceBookApiTest extends BaseApiTest {
         assertCollectionIsStillBook1(user, "The rejected request must leave the collection unchanged");
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Replace book - negative scenarios")
     @Test(
             description = "Replacing a book with an incorrect userId is rejected",
@@ -195,7 +197,7 @@ public class ReplaceBookApiTest extends BaseApiTest {
         assertCollectionIsStillBook1(user, "The rejected request must leave the collection unchanged");
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Replace book - negative scenarios")
     @Test(
             description = "Replacing a book with an invalid request body is rejected",
@@ -222,7 +224,7 @@ public class ReplaceBookApiTest extends BaseApiTest {
         assertCollectionIsStillBook1(user, "The rejected request must leave the collection unchanged");
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Replace book - negative scenarios")
     @Test(
             description = "A user cannot replace a book in the collection of another user",

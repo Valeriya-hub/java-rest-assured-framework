@@ -3,9 +3,10 @@ package tests.api;
 import api.model.CredentialsRequest;
 import api.model.CredentialsResponse;
 import config.constants.ApiError;
-import data.UserFactory;
-import data.UserPayloadProviders;
+import data.factory.UserFactory;
+import data.provider.UserPayloadProviders;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -19,6 +20,7 @@ import static api.assertions.ApiAssertions.assertValidUserId;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Account & Authentication")
 public class CreateUserApiTest extends BaseApiTest {
 
     @Feature("User account API")

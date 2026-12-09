@@ -3,9 +3,10 @@ package tests.api;
 import api.client.BookApiClient;
 import api.model.BookResponse;
 import config.constants.ApiError;
-import data.Book;
-import data.BookPayloadProviders;
+import data.model.Book;
+import data.provider.BookPayloadProviders;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -17,10 +18,11 @@ import static api.assertions.ApiAssertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Book Catalog")
 public class GetBookApiTest extends BaseApiTest {
     private final BookApiClient bookApiClient = new BookApiClient();
 
-    @Feature("Book store API")
+    @Feature("Catalog API")
     @Story("Get book by ISBN")
     @Test(
             description = "Get an existing book by ISBN",
@@ -52,7 +54,7 @@ public class GetBookApiTest extends BaseApiTest {
         });
     }
 
-    @Feature("Book store API")
+    @Feature("Catalog API")
     @Story("Get book by ISBN - negative scenarios")
     @Test(
             description = "Getting a book with an unavailable ISBN is rejected",
@@ -73,7 +75,7 @@ public class GetBookApiTest extends BaseApiTest {
         assertApiError(response, ApiError.BOOK_ISBN_NOT_AVAILABLE);
     }
 
-    @Feature("Book store API")
+    @Feature("Catalog API")
     @Story("Get book by ISBN - negative scenarios")
     @Test(
             description = "Getting a book without the ISBN parameter is rejected with a validation error (KNOWN ISSUE)",

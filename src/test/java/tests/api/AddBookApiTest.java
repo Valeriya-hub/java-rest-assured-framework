@@ -4,10 +4,11 @@ import api.client.BookApiClient;
 import api.model.AddBookRequest;
 import api.model.AddBookResponse;
 import config.constants.ApiError;
-import data.Book;
-import data.BookPayloadProviders;
-import data.TestUser;
+import data.model.Book;
+import data.provider.BookPayloadProviders;
+import data.model.TestUser;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -22,6 +23,7 @@ import static api.assertions.ApiAssertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Book Collection")
 public class AddBookApiTest extends BaseApiTest {
 
     private static final Book BOOK = Book.GIT_POCKET_GUIDE;
@@ -36,7 +38,7 @@ public class AddBookApiTest extends BaseApiTest {
         return Map.of("userId", userId, "collectionOfIsbns", List.of(isbnEntry));
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book to the user collection")
     @Test(
             description = "Add a book to the collection of an authorized user",
@@ -75,7 +77,7 @@ public class AddBookApiTest extends BaseApiTest {
         });
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book - negative scenarios")
     @Test(
             description = "A user cannot add a book to the collection of another user",
@@ -104,7 +106,7 @@ public class AddBookApiTest extends BaseApiTest {
                 .isEmpty();
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book - negative scenarios")
     @Test(
             description = "Adding a book without a token is rejected",
@@ -124,7 +126,7 @@ public class AddBookApiTest extends BaseApiTest {
         assertApiError(response, ApiError.USER_NOT_AUTHORIZED);
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book - negative scenarios")
     @Test(
             description = "Adding a book with an unavailable ISBN is rejected",
@@ -149,7 +151,7 @@ public class AddBookApiTest extends BaseApiTest {
         assertApiError(response, ApiError.BOOK_ISBN_NOT_AVAILABLE);
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book - negative scenarios")
     @Test(
             description = "Adding a book that is already in the collection is rejected",
@@ -174,7 +176,7 @@ public class AddBookApiTest extends BaseApiTest {
         assertApiError(response, ApiError.ISBN_ALREADY_IN_COLLECTION);
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book - negative scenarios")
     @Test(
             description = "Adding a book with an incorrect userId is rejected",
@@ -197,7 +199,7 @@ public class AddBookApiTest extends BaseApiTest {
         assertApiError(response, ApiError.USER_ID_NOT_CORRECT);
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book - negative scenarios")
     @Test(
             description = "Adding a book with an empty collection of ISBNs is rejected",
@@ -218,7 +220,7 @@ public class AddBookApiTest extends BaseApiTest {
         assertApiError(response, ApiError.COLLECTION_OF_BOOKS_REQUIRED);
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book - negative scenarios")
     @Test(
             description = "Adding a book without the userId field is rejected with a validation error (KNOWN ISSUE)",
@@ -246,7 +248,7 @@ public class AddBookApiTest extends BaseApiTest {
         });
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Add book - negative scenarios")
     @Test(
             description = "Adding a book without the collectionOfIsbns field is rejected with a validation error (KNOWN ISSUE)",

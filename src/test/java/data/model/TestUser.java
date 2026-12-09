@@ -1,4 +1,4 @@
-package data;
+package data.model;
 
 /**
  * The user created for the current test: identity, credentials and the token used for cleanup.

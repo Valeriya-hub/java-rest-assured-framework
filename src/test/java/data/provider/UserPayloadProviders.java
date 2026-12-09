@@ -1,5 +1,6 @@
-package data;
+package data.provider;
 
+import data.factory.UserPayloads;
 import org.testng.annotations.DataProvider;
 
 /**

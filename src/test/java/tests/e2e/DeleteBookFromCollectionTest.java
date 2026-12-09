@@ -2,9 +2,10 @@ package tests.e2e;
 
 import api.client.BookApiClient;
 import auth.AuthSession;
-import data.Book;
-import data.TestUser;
+import data.model.Book;
+import data.model.TestUser;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
@@ -15,6 +16,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Epic("Book Collection")
 public class DeleteBookFromCollectionTest extends BaseTest {
 
     private final BookApiClient bookApiClient = new BookApiClient();

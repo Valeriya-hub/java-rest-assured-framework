@@ -6,10 +6,11 @@ import api.model.CredentialsRequest;
 import api.model.CredentialsResponse;
 import api.model.UserDetailsResponse;
 import config.constants.ApiError;
-import data.Book;
-import data.TestUser;
-import data.UserFactory;
+import data.model.Book;
+import data.model.TestUser;
+import data.factory.UserFactory;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -23,6 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Account & Authentication")
 public class GetUserApiTest extends BaseApiTest {
 
     private final BookApiClient bookApiClient = new BookApiClient();
