@@ -4,8 +4,9 @@ import api.model.CredentialsRequest;
 import api.model.CredentialsResponse;
 import api.model.GenerateTokenResponse;
 import config.constants.AuthResult;
-import data.UserFactory;
+import data.factory.UserFactory;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -16,6 +17,7 @@ import tests.base.BaseApiTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Account & Authentication")
 public class GenerateTokenApiTest extends BaseApiTest {
     @Feature("User account API")
     @Story("Generate token")

@@ -4,9 +4,10 @@ import api.model.CredentialsRequest;
 import api.model.CredentialsResponse;
 import api.model.LoginResponse;
 import config.constants.ApiError;
-import data.UserFactory;
-import data.UserPayloadProviders;
+import data.factory.UserFactory;
+import data.provider.UserPayloadProviders;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -20,6 +21,7 @@ import static api.assertions.ApiAssertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Account & Authentication")
 public class LoginApiTest extends BaseApiTest {
 
     @Feature("User account API")
@@ -114,7 +116,7 @@ public class LoginApiTest extends BaseApiTest {
     @Description("""
             Precondition: a user is created via API.
             Request: POST /Account/v1/Login with the correct username and a wrong password.
-             Verification: no authentication data is returned (empty body).
+            Verification: no authentication data is returned (empty body).
             
             Known deviation: the application answers 200 instead of an error status (README, Findings).
             """)

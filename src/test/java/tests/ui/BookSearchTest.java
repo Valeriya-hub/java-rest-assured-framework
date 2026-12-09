@@ -1,13 +1,15 @@
 package tests.ui;
 
-import data.Book;
+import data.model.Book;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
 import tests.base.BaseTest;
 import ui.BookStorePage;
 
+@Epic("Book Catalog")
 public class BookSearchTest extends BaseTest {
 
     @Feature("Book Store UI")

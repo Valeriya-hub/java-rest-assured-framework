@@ -1,5 +1,6 @@
-package data;
+package data.provider;
 
+import data.model.Book;
 import org.testng.annotations.DataProvider;
 
 import java.util.Map;

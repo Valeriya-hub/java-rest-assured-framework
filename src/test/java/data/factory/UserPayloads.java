@@ -1,4 +1,4 @@
-package data;
+package data.factory;
 
 import java.util.Map;
 
@@ -12,7 +12,7 @@ public class UserPayloads {
     }
 
     public static Map<String, String> withoutUserName() {
-        return Map.of("password", UserFactory.VALID_PASSWORD);
+        return Map.of("password", UserFactory.randomValidPassword());
     }
 
     public static Map<String, String> withoutPassword() {
@@ -24,7 +24,7 @@ public class UserPayloads {
     }
 
     public static Map<String, String> withEmptyUserName() {
-        return Map.of("userName", "", "password", UserFactory.VALID_PASSWORD);
+        return Map.of("userName", "", "password", UserFactory.randomValidPassword());
     }
 
     public static Map<String, String> withEmptyPassword() {

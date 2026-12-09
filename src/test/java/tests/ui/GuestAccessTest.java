@@ -1,12 +1,14 @@
 package tests.ui;
 
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
 import tests.base.BaseTest;
 import ui.BookStorePage;
 
+@Epic("Account & Authentication")
 public class GuestAccessTest extends BaseTest {
     @Feature("Authentication")
     @Story("Guest access")

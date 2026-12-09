@@ -1,9 +1,10 @@
 package tests.e2e;
 
 import auth.AuthSession;
-import data.Book;
-import data.TestUser;
+import data.model.Book;
+import data.model.TestUser;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
@@ -14,6 +15,7 @@ import ui.ProfilePage;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Epic("Book Collection")
 public class AddBookToCollectionTest extends BaseTest {
 
     @Feature("Book collection management")

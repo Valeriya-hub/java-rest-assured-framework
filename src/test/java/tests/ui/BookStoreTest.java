@@ -2,12 +2,14 @@ package tests.ui;
 
 import config.Config;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
 import tests.base.BaseTest;
 import ui.BookStorePage;
 
+@Epic("Book Catalog")
 public class BookStoreTest extends BaseTest {
     private final BookStorePage bookStorePage = new BookStorePage();
 

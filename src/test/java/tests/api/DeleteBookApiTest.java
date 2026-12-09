@@ -3,10 +3,11 @@ package tests.api;
 import api.client.BookApiClient;
 import api.model.DeleteBookRequest;
 import config.constants.ApiError;
-import data.Book;
-import data.BookPayloadProviders;
-import data.TestUser;
+import data.model.Book;
+import data.provider.BookPayloadProviders;
+import data.model.TestUser;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -22,13 +23,14 @@ import static api.assertions.ApiAssertions.assertHandledGracefully;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Book Collection")
 public class DeleteBookApiTest extends BaseApiTest {
     private static final Book BOOK = Book.GIT_POCKET_GUIDE;
     private static final Book ANOTHER_BOOK = Book.SPEAKING_JAVASCRIPT;
 
     private final BookApiClient bookApiClient = new BookApiClient();
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Delete book from the user collection")
     @Test(
             description = "Delete a book from the collection of an authorized user",
@@ -64,7 +66,7 @@ public class DeleteBookApiTest extends BaseApiTest {
         });
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Delete book - negative scenarios")
     @Test(
             description = "Deleting a book without valid authentication is rejected",
@@ -94,7 +96,7 @@ public class DeleteBookApiTest extends BaseApiTest {
                 .containsExactly(BOOK.isbn());
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Delete book - negative scenarios")
     @Test(
             description = "Deleting a book that is not in the collection is rejected",
@@ -125,7 +127,7 @@ public class DeleteBookApiTest extends BaseApiTest {
                 .containsExactly(BOOK.isbn());
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Delete book - negative scenarios")
     @Test(
             description = "Deleting the same book twice: the second request is rejected",
@@ -149,7 +151,7 @@ public class DeleteBookApiTest extends BaseApiTest {
         assertApiError(response, ApiError.ISBN_NOT_IN_COLLECTION);
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Delete book - negative scenarios")
     @Test(
             description = "A user cannot delete a book from the collection of another user",
@@ -179,7 +181,7 @@ public class DeleteBookApiTest extends BaseApiTest {
                 .containsExactly(BOOK.isbn());
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Delete book - negative scenarios")
     @Test(
             description = "Deleting a book with an incorrect userId is rejected",
@@ -209,7 +211,7 @@ public class DeleteBookApiTest extends BaseApiTest {
                 .containsExactly(BOOK.isbn());
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Delete book - negative scenarios")
     @Test(
             description = "Deleting a book without the isbn field is rejected with a validation error (KNOWN ISSUE)",
@@ -240,7 +242,7 @@ public class DeleteBookApiTest extends BaseApiTest {
         });
     }
 
-    @Feature("Book store API")
+    @Feature("Collection API")
     @Story("Delete book - negative scenarios")
     @Test(
             description = "Deleting a book without the userId field is rejected with a validation error (KNOWN ISSUE)",

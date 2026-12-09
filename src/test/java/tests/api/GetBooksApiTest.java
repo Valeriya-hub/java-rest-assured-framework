@@ -3,8 +3,9 @@ package tests.api;
 import api.client.BookApiClient;
 import api.model.BookResponse;
 import api.model.BooksResponse;
-import data.Book;
+import data.model.Book;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
@@ -19,12 +20,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Epic("Book Catalog")
 public class GetBooksApiTest extends BaseApiTest {
     private static final String BOOKS_SCHEMA = "schemas/books-response.json";
 
     private final BookApiClient bookApiClient = new BookApiClient();
 
-    @Feature("Book store API")
+    @Feature("Catalog API")
     @Story("Get all books")
     @Test(
             description = "Get all books",

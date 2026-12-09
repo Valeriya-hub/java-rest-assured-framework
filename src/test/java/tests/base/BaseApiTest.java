@@ -3,8 +3,8 @@ package tests.base;
 import api.model.CredentialsRequest;
 import api.model.CredentialsResponse;
 import api.model.GenerateTokenResponse;
-import data.TestUser;
-import data.UserFactory;
+import data.model.TestUser;
+import data.factory.UserFactory;
 import org.testng.annotations.AfterMethod;
 
 import java.util.ArrayList;

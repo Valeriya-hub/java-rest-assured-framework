@@ -1,12 +1,23 @@
 # Book Store Automation Tests
 [![Run Automation Tests](https://github.com/Valeriya-hub/java-rest-assured-framework/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Valeriya-hub/java-rest-assured-framework/actions/workflows/tests.yml)
 [![Nightly Regression](https://github.com/Valeriya-hub/java-rest-assured-framework/actions/workflows/nightly.yml/badge.svg?branch=main)](https://github.com/Valeriya-hub/java-rest-assured-framework/actions/workflows/nightly.yml)
+![Total](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fvaleriya-hub.github.io%2Fjava-rest-assured-framework%2Flatest%2Fwidgets%2Fsummary.json&query=%24.statistic.total&label=test%20executions&color=blue)
+![Passed](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fvaleriya-hub.github.io%2Fjava-rest-assured-framework%2Flatest%2Fwidgets%2Fsummary.json&query=%24.statistic.passed&label=passed&color=brightgreen)
+![Skipped](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fvaleriya-hub.github.io%2Fjava-rest-assured-framework%2Flatest%2Fwidgets%2Fsummary.json&query=%24.statistic.skipped&label=skipped%20%28known%20issues%29&color=lightgrey)
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
 ![Selenide](https://img.shields.io/badge/Selenide-7.17.0-blue)
 ![RestAssured](https://img.shields.io/badge/REST--Assured-5.5.0-green)
 ![Allure](https://img.shields.io/badge/Allure-2.35.5-red?logo=qameta)
 
 This project contains automated tests for the Book Store application using a hybrid approach combining UI and API testing.
+
+## ✨ Key Highlights
+
+- **Hybrid API + UI approach**: test data is created and cleaned up via API, the UI is used only for the user journey under test.
+- **Cross-browser nightly regression**: Chrome, Firefox and Edge matrix on GitHub Actions, with a separate Allure report per browser and trend history.
+- **Smart infra-retry**: `InfraRetryAnalyzer` retries a test once, and only for known browser-infrastructure errors. Assertion failures are never retried, and every retry stays visible in Allure.
+- **`KnownIssue` mechanism**: tests assert the *desired* behaviour and are reported as skipped while a product defect exists. When the defect is fixed, the test fails as a reminder to remove the marker.
+- **14 documented findings** in the application under test (security exposure, unhandled 500s, non-standard status codes): see [Findings](#findings-in-the-application-under-test).
 
 ## 📊 Test Reports
 - [Latest report (main, Chrome, full suite)](https://valeriya-hub.github.io/java-rest-assured-framework/latest/)
@@ -24,7 +35,9 @@ Reports include trend history and failure categories (product defects, test defe
 - **Allure 2.35.5** - Test reporting framework
 - **AssertJ 3.27.7** - Assertion library
 - **Jackson 2.22.4** - JSON processing
-- **Log4j2** - request/response logging та GitHub Actions + Dependabot - CI and dependency updates.
+- **Log4j2** - request/response logging
+- **GitHub Actions** - CI/CD (PR smoke, full suite on `main`, nightly cross-browser regression)
+- **Dependabot** - automated dependency updates
 
 ## Project Structure
 
@@ -35,10 +48,10 @@ java-rest-assured-framework/
 │   │   └── categories.json
 │   ├── pages/
 │   │   └── index.html
-│   └── workflows/
-│       ├── nightly.yml
-│       ├── tests.yml
-│       └── dependabot.yml
+│   ├── workflows/
+│   │   ├── nightly.yml
+│   │   └── tests.yml
+│   └── dependabot.yml
 ├── src/
 │   ├── main/
 │   │   └── java/
@@ -52,14 +65,17 @@ java-rest-assured-framework/
 │   └── test/
 │       ├── java/
 │       │   ├── api.assertions/     # Custom API assertions
-│       │   ├── data/               # Test data generators (Data Providers)
-│       │   ├── listener/           # Allure listeners & custom attachments
+│       │   ├── data/
+│       │   │   ├── model/          # Reference data & test user (Book, TestUser)
+│       │   │   ├── factory/        # Credentials factory & invalid payload builders
+│       │   │   └── provider/       # TestNG data providers
+│       │   ├── listener/           # Allure listeners, retry analyzer & custom attachments
 │       │   └── tests/
 │       │       ├── api/            # API tests
 │       │       ├── base/           # Base test classes
 │       │       ├── e2e/            # End-to-End scenarios (API + UI)
 │       │       └── ui/             # UI tests (Selenide)
-│       └── resources/              # Configuration files (properties, log4j2)
+│       └── resources/              # Configuration files (properties, log4j2, JSON schemas)
 ├── pom.xml
 ├── testng.xml
 └── README.md
@@ -67,28 +83,46 @@ java-rest-assured-framework/
 
 ## Test Coverage
 
-### API Tests (`tests.api`)
-* **`CreateUserApiTest`**: Verifies user registration functionality, required fields validation, and error handling for invalid payloads.
-* **`GenerateTokenApiTest`**: Validates authorization token generation and response status codes for valid/invalid credentials.
-* **`GetUserApiTest`**: Checks fetching account details and user profile state using authorized API requests.
-* **`LoginApiTest`**: Verifies API-level authentication and proper payload contracts.
-* **`AddBookApiTest`**: Validates adding books to user collection, including required fields validation and error handling for invalid payloads.
-* **`DeleteBookApiTest`**: Verifies book removal from user collection, including validation of required parameters and error scenarios.
-* **`GetBookApiTest`**: Checks fetching individual book details by ISBN and error handling for missing parameters.
-* **`GetBooksApiTest`**: Validates retrieving the complete list of available books from the bookstore.
-* **`ReplaceBookApiTest`**: Validates replacing an existing book in a user's collection (including JSON schema validation), as well as negative and authorization scenarios such as duplicate or non-existent ISBNs, books absent from the user's collection, missing required fields, invalid userId, and attempts to modify another user's collection.
+Live numbers (executions, passed, skipped) are shown by the badges above and in the
+**Behaviors** tab of the [latest Allure report](https://valeriya-hub.github.io/java-rest-assured-framework/latest/).
+Some test methods are expanded by data providers into several executions (*Runs* column below).
+Skipped tests are `KnownIssue` tests that track open application defects
+(see [Findings](#findings-in-the-application-under-test)).
 
-### UI Tests (`tests.ui`)
-* **`BookDetailsTest`**: Verifies book details view, correct metadata display, and UI element rendering on the book details page.
-* **`BookSearchTest`**: Validates search filtering functionality and real-time results updates in the Book Store.
-* **`BookStoreTest`**: Checks initial state, layout rendering, and pagination elements on the main Book Store page.
-* **`GuestAccessTest`**: Verifies UI behavior, visibility of restrictions, and login button availability for unauthenticated visitors.
-* **`BookCoverIntegrityTest`**: Verifies that book cover images stay bound to their respective books rather than grid row indexes after filtering by full or partial title (marked with KnownIssue to track Findings #13).
+Legend: 🔥 = has a smoke test · 🐞 = known application defect · *Runs* = executions including data-provider rows
+Sections follow the package structure (`tests.api`, `tests.ui`, `tests.e2e`); TestNG groups (`-Dgroups`) can overlap.
 
-### End-to-End (E2E) Tests (`tests.e2e`)
-* **`AddBookToCollectionTest`**: Combines API-based user setup with UI verification of adding a book to the user's profile collection.
-* **`AuthorizationTest`**: Validates full authorization flows, including login, session management, profile icon rendering, and logout actions.
-* **`DeleteBookFromCollectionTest`**: Verifies end-to-end user workflows for managing and removing books from a personal collection.
+### API
+
+| Epic | Endpoint | Positive | Negative / edge scenarios | Smoke | Methods / Runs | Class |
+|------|----------|:--------:|---------------------------|:-----:|:--------------:|-------|
+| Account | `POST /Account/v1/User` | 1 | duplicate username, missing fields (3), empty values (3) | 🔥 | 4 / 8 | `CreateUserApiTest` |
+| Account | `POST /Account/v1/GenerateToken` | 1 | invalid password | 🔥 | 2 / 2 | `GenerateTokenApiTest` |
+| Account | `POST /Account/v1/Login` | 1 | invalid password, non-existing user, empty values (3), missing fields (3) 🐞 #5, password exposed in response 🐞 #1 | 🔥 | 6 / 10 | `LoginApiTest` |
+| Account | `GET /Account/v1/User/{id}` | 2 | no token, another user's id, non-existing id | 🔥 | 5 / 5 | `GetUserApiTest` |
+| Catalog | `GET /BookStore/v1/Books` | 1 (incl. JSON schema) | - | 🔥 | 1 / 1 | `GetBooksApiTest` |
+| Catalog | `GET /BookStore/v1/Book` | 1 | unavailable ISBN (3), missing ISBN parameter 🐞 #7 | 🔥 | 3 / 5 | `GetBookApiTest` |
+| Collection | `POST /BookStore/v1/Books` | 1 | no token, another user's collection, unavailable ISBN (4), duplicate book, incorrect userId (2), empty collection, missing `userId` 🐞 #8, missing `collectionOfIsbns` 🐞 #9 | 🔥 | 9 / 13 | `AddBookApiTest` |
+| Collection | `DELETE /BookStore/v1/Book` | 1 | no/malformed token (2), book not in collection (3), double delete, another user's collection, incorrect userId (2), missing `isbn` 🐞 #11, missing `userId` 🐞 #12 | 🔥 | 8 / 12 | `DeleteBookApiTest` |
+| Collection | `PUT /BookStore/v1/Books/{isbn}` | 2 (incl. JSON schema) | not-allowed ISBNs (2), non-existent ISBN, incorrect userId (2), invalid body (4), another user's collection | 🔥 | 7 / 12 | `ReplaceBookApiTest` |
+
+### UI
+
+| Epic | Feature | Scenarios | Smoke | Methods / Runs | Class |
+|------|---------|-----------|:-----:|:--------------:|-------|
+| Catalog | Books page layout | URL, title, logo, search, table, required columns, pagination | 🔥 | 1 / 1 | `BookStoreTest` |
+| Catalog | Book search | by full title, by partial text, non-existing book | | 3 / 3 | `BookSearchTest` |
+| Catalog | Book details | URL, title, author, publisher, description, ISBN | | 1 / 1 | `BookDetailsTest` |
+| Catalog | Cover integrity | covers stay bound to their book after search by full / partial title 🐞 #13 | | 2 / 2 | `BookCoverIntegrityTest` |
+| Account | Guest access | unauthenticated user sees the Login button | 🔥 | 1 / 1 | `GuestAccessTest` |
+
+### End-to-End (API setup + UI + API verification)
+
+| Epic | Flow | Scenarios | Smoke | Methods / Runs | Class |
+|------|------|-----------|:-----:|:--------------:|-------|
+| Account | Login / logout | successful login (UI + cookie token), wrong password, empty password, logout and session not restored | 🔥 | 4 / 4 | `AuthorizationTest` |
+| Collection | Add book | add via UI, verify via API | | 1 / 1 | `AddBookToCollectionTest` |
+| Collection | Delete book | delete via UI (modal confirm), verify via API | | 1 / 1 | `DeleteBookFromCollectionTest` |
 
 ## Configuration
 
