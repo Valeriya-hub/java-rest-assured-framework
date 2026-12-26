@@ -3,10 +3,10 @@ launch_status_broken 0
 launch_status_passed 59
 launch_status_skipped 11
 launch_status_unknown 0
-launch_time_duration 226168
-launch_time_min_duration 421
-launch_time_max_duration 33262
-launch_time_sum_duration 352541
+launch_time_duration 202532
+launch_time_min_duration 257
+launch_time_max_duration 41932
+launch_time_sum_duration 330798
 launch_problems_known_product_defects_(demoqa) 11
 launch_retries_retries 0
 launch_retries_run 70
