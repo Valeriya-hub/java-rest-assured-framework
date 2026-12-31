@@ -1,0 +1,28 @@
+<div>DELETE to https://demoqa.com/BookStore/v1/Book</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;userId&quot;: &quot;140f495f-717e-4081-a0f8-3391988acf84&quot;,
+    &quot;isbn&quot;: &quot;9781449325862&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyTmFtZSI6InFhX3VzZXJfZWY4ZjE4NGEiLCJwYXNzd29yZCI6IkFhMSE0N2RhNTg1NzcwMzMiLCJpYXQiOjE3OTg3MDc1Mjd9.sB-J8Htwf8_5218F9aw9aG-SJFfwMwSu5n8g4rEvAq0</div>
+            <div>Accept: */*</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X DELETE &#39;https://demoqa.com/BookStore/v1/Book&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyTmFtZSI6InFhX3VzZXJfZWY4ZjE4NGEiLCJwYXNzd29yZCI6IkFhMSE0N2RhNTg1NzcwMzMiLCJpYXQiOjE3OTg3MDc1Mjd9.sB-J8Htwf8_5218F9aw9aG-SJFfwMwSu5n8g4rEvAq0&#39; -H &#39;Accept: */*&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;userId&quot;: &quot;140f495f-717e-4081-a0f8-3391988acf84&quot;,
+    &quot;isbn&quot;: &quot;9781449325862&quot;
+}&#39;
+    </div>
+
