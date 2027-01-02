@@ -1,0 +1,36 @@
+<div>POST to https://demoqa.com/BookStore/v1/Books</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;collectionOfIsbns&quot;: [
+        {
+            &quot;isbn&quot;: &quot;&quot;
+        }
+    ],
+    &quot;userId&quot;: &quot;8369e32b-4abe-4b7a-b225-5708b17d2b00&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyTmFtZSI6InFhX3VzZXJfODIyOWNkODgiLCJwYXNzd29yZCI6IkFhMSE0YTM4YjE1NjdmMzMiLCJpYXQiOjE3OTg4Nzk1NDN9.8tQthRx5xgbM7WxOz8fm7hylDXzcbRPdzvJsbZQMCVk</div>
+            <div>Accept: */*</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;https://demoqa.com/BookStore/v1/Books&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyTmFtZSI6InFhX3VzZXJfODIyOWNkODgiLCJwYXNzd29yZCI6IkFhMSE0YTM4YjE1NjdmMzMiLCJpYXQiOjE3OTg4Nzk1NDN9.8tQthRx5xgbM7WxOz8fm7hylDXzcbRPdzvJsbZQMCVk&#39; -H &#39;Accept: */*&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;collectionOfIsbns&quot;: [
+        {
+            &quot;isbn&quot;: &quot;&quot;
+        }
+    ],
+    &quot;userId&quot;: &quot;8369e32b-4abe-4b7a-b225-5708b17d2b00&quot;
+}&#39;
+    </div>
+
